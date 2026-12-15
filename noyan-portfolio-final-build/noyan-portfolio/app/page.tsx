@@ -2,7 +2,6 @@ import Section from '@/components/Section';
 import {getPortfolioItems} from '@/lib/public-data';
 import {ArrowUpRight,Workflow,BrainCircuit,Code2,Mail,ChevronRight,Globe,ExternalLink} from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
-export const dynamic='force-dynamic';
 export default async function Home(){
  const items=await getPortfolioItems();
  const one=(type:string)=>items.filter(x=>x.type===type);
