@@ -164,39 +164,68 @@ export default function Home() {
       )}
 
       {projects.length > 0 && (
-        <Section id="projects" eyebrow="SELECTED WORK" title="Systems designed to solve real problems.">
+        <Section
+          id="projects"
+          eyebrow="SELECTED WORK"
+          title="Systems designed to solve real problems."
+        >
           <div className="project-grid">
             {projects.map(p => (
               <article className="project-card" key={p.id}>
                 <div className="project-visual">
-                  <div className="visual-window">
-                    <div className="window-dots"><i/><i/><i/></div>
-                    <div className="visual-lines"><b/><b/><b/></div>
-                    <div className="visual-node">
-                      {p.data.category || 'PROJECT CASE STUDY'}
-                    </div>
-                  </div>
-                </div>
-                <div className="project-body">
-                  <div className="project-kicker">
-                    {p.data.category || 'PROJECT'} <span>CASE STUDY</span>
-                  </div>
-                  <h3>{p.title}</h3>
-                  <p>{p.data.description}</p>
-                  {p.data.tools?.length > 0 && (
-                    <div className="tags">
-                      {p.data.tools.map((t: string) => <span key={t}>{t}</span>)}
+                  {p.data.images?.length > 0 ? (
+                    <img
+                      className="project-cover-image"
+                      src={p.data.images[0]}
+                      alt={p.title}
+                    />
+                  ) : (
+                    <div className="visual-window">
+                      <div className="window-dots">
+                        <i/><i/><i/>
+                      </div>
+                      <div className="visual-lines">
+                        <b/><b/><b/>
+                      </div>
+                      <div className="visual-node">
+                        {p.data.category || 'PROJECT CASE STUDY'}
+                      </div>
                     </div>
                   )}
-                  {p.data.images?.length > 0 && (
+                </div>
+
+                <div className="project-body">
+                  <div className="project-kicker">
+                    {p.data.category || 'PROJECT'}
+                    <span>CASE STUDY</span>
+                  </div>
+
+                  <h3>{p.title}</h3>
+                  <p>{p.data.description}</p>
+
+                  {p.data.tools?.length > 0 && (
+                    <div className="tags">
+                      {p.data.tools.map((t: string) => (
+                        <span key={t}>{t}</span>
+                      ))}
+                    </div>
+                  )}
+
+                  {p.data.images?.length > 1 && (
                     <div className="project-images">
-                      {p.data.images.map((src: string) => (
+                      {p.data.images.slice(1).map((src: string) => (
                         <img key={src} src={src} alt={p.title}/>
                       ))}
                     </div>
                   )}
+
                   {p.data.url && (
-                    <a className="text-link" href={p.data.url} target="_blank" rel="noreferrer">
+                    <a
+                      className="text-link"
+                      href={p.data.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
                       View project <ExternalLink size={14}/>
                     </a>
                   )}
