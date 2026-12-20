@@ -1312,3 +1312,31 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* Fix: Show complete project cover images */
+
+.project-visual {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  display: block;
+  overflow: hidden;
+}
+
+.project-cover-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+  object-position: center;
+  padding: 8px;
+  background: #F7F8FA;
+}
+
+.project-images img {
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+}
