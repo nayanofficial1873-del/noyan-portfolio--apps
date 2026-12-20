@@ -9,3 +9,32 @@
 @media(max-width:520px){.studio-top{padding:0 15px}.studio-top>div>span{display:none}.studio-main{padding:16px}.studio-login{padding:25px}.studio-heading{align-items:flex-start;gap:12px}.studio-heading h1{font-size:27px}.credential-grid{grid-template-columns:1fr}}
 .contact-panel{align-items:flex-start}.contact-panel>div:first-child{flex:1}.contact-form{width:min(430px,100%);display:grid;gap:11px;background:#fff;color:var(--ink);padding:22px;border-radius:9px}.contact-form label{display:grid;gap:6px;font-size:11px;font-weight:700}.contact-form input,.contact-form textarea{border:1px solid var(--line);border-radius:5px;padding:10px;font:13px 'DM Sans';width:100%;color:var(--ink);background:#fff}.contact-form textarea{min-height:100px;resize:vertical}.contact-form .button{border:0;justify-content:center;cursor:pointer}.contact-status{font-size:11px;color:var(--teal)}
 .inbox-list{display:grid;gap:12px}.inbox-list article{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px}.inbox-list article>div{display:grid;gap:5px}.inbox-list b{font-size:13px}.inbox-list small{font-size:10px;color:var(--muted)}.inbox-list p{font-size:13px;line-height:1.6;white-space:pre-wrap}
+/* Improved Project Image Gallery */
+.project-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.project-images img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: #F7F8FA;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 5px;
+  display: block;
+}
+
+@media (max-width: 540px) {
+  .project-images {
+    grid-template-columns: 1fr;
+  }
+
+  .project-images img {
+    height: 220px;
+  }
+}
