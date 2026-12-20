@@ -143,25 +143,23 @@ export default function Home() {
         </div>
       </Section>
 
-      {services.length > 0 && (
-        <Section id="services" eyebrow="WHAT I DO" title="Services built around your workflow.">
-          <div className="service-grid">
-            {services.map((s, i) => (
-              <article className="service-card" key={s.id}>
-                <span className="card-index">{String(i + 1).padStart(2, '0')}</span>
-                <div className="service-icon">
-                  {i % 3 === 0 ? <BrainCircuit/> : i % 3 === 1 ? <Workflow/> : <Code2/>}
-                </div>
-                <h3>{s.title}</h3>
-                <p>{s.data.description}</p>
-                <a href="#contact" aria-label={'Discuss ' + s.title}>
-                  <ArrowUpRight size={18}/>
-                </a>
-              </article>
-            ))}
-          </div>
-        </Section>
-      )}
+      <Section id="services" eyebrow="WHAT I DO" title="Services built around your workflow.">
+        <div className="service-grid">
+          {services.map((s, i) => (
+            <article className="service-card" key={s.id}>
+              <span className="card-index">{String(i + 1).padStart(2, '0')}</span>
+              <div className="service-icon">
+                {i % 3 === 0 ? <BrainCircuit/> : i % 3 === 1 ? <Workflow/> : <Code2/>}
+              </div>
+              <h3>{s.title}</h3>
+              <p>{s.data.description}</p>
+              <a href="#contact" aria-label={'Discuss ' + s.title}>
+                <ArrowUpRight size={18}/>
+              </a>
+            </article>
+          ))}
+        </div>
+      </Section>
 
       {projects.length > 0 && (
         <Section
@@ -236,48 +234,42 @@ export default function Home() {
         </Section>
       )}
 
-      {skills.length > 0 && (
-        <Section id="skills" eyebrow="MY TOOLKIT" title="The tools behind the systems.">
-          <div className="tool-list">
-            {skills.map(t => (
-              <span key={t.id}>{t.title}<ArrowUpRight size={14}/></span>
-            ))}
-          </div>
-        </Section>
-      )}
+      <Section id="skills" eyebrow="MY TOOLKIT" title="The tools behind the systems.">
+        <div className="tool-list">
+          {skills.map(t => (
+            <span key={t.id}>{t.title}<ArrowUpRight size={14}/></span>
+          ))}
+        </div>
+      </Section>
 
-      {process.length > 0 && (
-        <Section id="process" eyebrow="HOW I WORK" title="From a messy process to a working system.">
-          <div className="process-grid">
-            {process.map(p => (
-              <article key={p.id}>
-                <span>{p.data.number}</span>
-                <h3>{p.title}</h3>
-                <p>{p.data.description}</p>
-              </article>
-            ))}
-          </div>
-        </Section>
-      )}
+      <Section id="process" eyebrow="HOW I WORK" title="From a messy process to a working system.">
+        <div className="process-grid">
+          {process.map(p => (
+            <article key={p.id}>
+              <span>{p.data.number}</span>
+              <h3>{p.title}</h3>
+              <p>{p.data.description}</p>
+            </article>
+          ))}
+        </div>
+      </Section>
 
-      {(certificates.length + experience.length + education.length) > 0 && (
-        <Section id="credentials" eyebrow="PROFESSIONAL JOURNEY" title="Experience, education & credentials.">
-          <div className="credential-grid">
-            {[...experience, ...education, ...certificates].map(c => (
-              <article className="credential-card" key={c.id}>
-                <span>{c.type.toUpperCase()}</span>
-                <h3>{c.title}</h3>
-                <p>{c.data.organization || c.data.institution || c.data.description}</p>
-                {c.data.file_url && (
-                  <a href={c.data.file_url} target="_blank" rel="noreferrer">
-                    View document <ExternalLink size={14}/>
-                  </a>
-                )}
-              </article>
-            ))}
-          </div>
-        </Section>
-      )}
+      <Section id="credentials" eyebrow="PROFESSIONAL JOURNEY" title="Experience, education & credentials.">
+        <div className="credential-grid">
+          {[...experience, ...education, ...certificates].map(c => (
+            <article className="credential-card" key={c.id}>
+              <span>{c.type.toUpperCase()}</span>
+              <h3>{c.title}</h3>
+              <p>{c.data.organization || c.data.institution || c.data.description}</p>
+              {c.data.file_url && (
+                <a href={c.data.file_url} target="_blank" rel="noreferrer">
+                  View document <ExternalLink size={14}/>
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      </Section>
 
       <Section id="contact" eyebrow="START A CONVERSATION" title="Have a workflow worth improving?">
         <div className="contact-panel">
